@@ -15,11 +15,37 @@ function guardarEnStorage() {
 }
 
 function validarDatos(nombre, precio, stock) {
+  mensajeError.textContent = "";
+
+  if (!nombre || nombre.trim().length < 2) {
+    mensajeError.textContent = "El nombre debe tener al menos 2 caracteres.";
+    return false;
+  }
+
+  if (Number.isNaN(precio) || precio <= 0) {
+    mensajeError.textContent = "El precio debe ser un número mayor que 0.";
+    return false;
+  }
+
+  if (Number.isNaN(stock) || stock < 0) {
+    mensajeError.textContent = "El stock debe ser un número entero mayor o igual a 0.";
+    return false;
+  }
+
   return true;
 }
 
 function crearProducto(nombre, precio, stock) {
-  console.log("Pendiente: implementar en feature/crear-producto");
+  const nuevoProducto = {
+    id: Date.now(),
+    nombre,
+    precio,
+    stock
+  };
+  productos.push(nuevoProducto);
+  guardarEnStorage();
+  cancelarEdicion();
+  renderizarProductos();
 }
 
 function renderizarProductos() {
