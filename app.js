@@ -9,6 +9,10 @@ const btnGuardar = document.getElementById("btn-guardar");
 const btnCancelar = document.getElementById("btn-cancelar");
 const mensajeError = document.getElementById("mensaje-error");
 const listaProductos = document.getElementById("lista-productos");
+const inputBuscador = document.getElementById("buscador");
+const btnLimpiarBusqueda = document.getElementById("btn-limpiar-busqueda");
+const contadorResultados = document.getElementById("contador-resultados");
+let terminoBusqueda = "";
 
 function guardarEnStorage() {
   localStorage.setItem("productos", JSON.stringify(productos));
@@ -49,15 +53,32 @@ function crearProducto(nombre, precio, stock) {
 }
 
 function renderizarProductos() {
-  if (productos.length === 0) {
+  const filtrados = productos.filter((p) =>
+    p.nombre.toLowerCase().includes(terminoBusqueda.toLowerCase())
+  );
+
+  if (terminoBusqueda) {
+    contadorResultados.textContent = `Mostrando ${filtrados.length} de ${productos.length} productos.`;
+    btnLimpiarBusqueda.classList.remove("hidden");
+  } else {
+    contadorResultados.textContent =
+      productos.length > 0 ? `Total de productos: ${productos.length}` : "";
+    btnLimpiarBusqueda.classList.add("hidden");
+  }
+
+  if (filtrados.length === 0) {
+    const mensajeVacio = terminoBusqueda
+      ? `No se encontraron productos que coincidan con "${terminoBusqueda}".`
+      : "No hay productos registrados.";
+
     listaProductos.innerHTML = `
       <tr>
-        <td colspan="5" class="empty">No hay productos registrados.</td>
+        <td colspan="5" class="empty">${mensajeVacio}</td>
       </tr>`;
     return;
   }
 
-  listaProductos.innerHTML = productos
+  listaProductos.innerHTML = filtrados
     .map(
       (p) => `
       <tr>
@@ -134,4 +155,16 @@ form.addEventListener("submit", (e) => {
 });
 
 btnCancelar.addEventListener("click", cancelarEdicion);
+inputBuscador.addEventListener("input", (e) => {
+  terminoBusqueda = e.target.value.trim();
+  renderizarProductos();
+});
+
+btnLimpiarBusqueda.addEventListener("click", () => {
+  inputBuscador.value = "";
+  terminoBusqueda = "";
+  renderizarProductos();
+  inputBuscador.focus();
+});
+
 renderizarProductos();
