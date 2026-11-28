@@ -58,11 +58,26 @@ function renderizarProductos() {
 }
 
 function cargarEnFormulario(id) {
-  console.log("Pendiente: implementar en feature/actualizar-producto");
+  const producto = productos.find((p) => p.id === id);
+  if (!producto) return;
+
+  inputId.value = producto.id;
+  inputNombre.value = producto.nombre;
+  inputPrecio.value = producto.precio;
+  inputStock.value = producto.stock;
+  btnGuardar.textContent = "Actualizar producto";
+  btnCancelar.classList.remove("hidden");
+  mensajeError.textContent = "";
 }
 
 function actualizarProducto(id, nombre, precio, stock) {
-  console.log("Pendiente: implementar en feature/actualizar-producto");
+  const indice = productos.findIndex((p) => p.id === id);
+  if (indice === -1) return;
+
+  productos[indice] = { id, nombre, precio, stock };
+  guardarEnStorage();
+  cancelarEdicion();
+  renderizarProductos();
 }
 
 function cancelarEdicion() {
