@@ -19,7 +19,16 @@ function validarDatos(nombre, precio, stock) {
 }
 
 function crearProducto(nombre, precio, stock) {
-  console.log("Pendiente: implementar en feature/crear-producto");
+  const nuevoProducto = {
+    id: Date.now(),
+    nombre,
+    precio,
+    stock
+  };
+  productos.push(nuevoProducto);
+  guardarEnStorage();
+  cancelarEdicion();
+  renderizarProductos();
 }
 
 function renderizarProductos() {
