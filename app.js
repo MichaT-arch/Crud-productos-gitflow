@@ -23,7 +23,29 @@ function crearProducto(nombre, precio, stock) {
 }
 
 function renderizarProductos() {
-  console.log("Pendiente: implementar en feature/listar-productos");
+  if (productos.length === 0) {
+    listaProductos.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty">No hay productos registrados.</td>
+      </tr>`;
+    return;
+  }
+
+  listaProductos.innerHTML = productos
+    .map(
+      (p) => `
+      <tr>
+        <td>${p.id}</td>
+        <td>${p.nombre}</td>
+        <td>RD$ ${p.precio.toFixed(2)}</td>
+        <td>${p.stock}</td>
+        <td>
+          <button type="button" class="edit" onclick="cargarEnFormulario(${p.id})">Editar</button>
+          <button type="button" class="delete" onclick="eliminarProducto(${p.id})">Eliminar</button>
+        </td>
+      </tr>`
+    )
+    .join("");
 }
 
 function cargarEnFormulario(id) {
