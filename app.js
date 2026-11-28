@@ -89,7 +89,16 @@ function cancelarEdicion() {
 }
 
 function eliminarProducto(id) {
-  console.log("Pendiente: implementar en feature/eliminar-producto");
+  const confirmar = confirm("¿Seguro que deseas eliminar este producto?");
+  if (!confirmar) return;
+
+  productos = productos.filter((p) => p.id !== id);
+  guardarEnStorage();
+
+  if (Number(inputId.value) === id) {
+    cancelarEdicion();
+  }
+  renderizarProductos();
 }
 
 form.addEventListener("submit", (e) => {
